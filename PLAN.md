@@ -1,7 +1,7 @@
 # 网络速度自查 · Android App 复刻方案
 
 > 2026-10-05 立项。目标：1:1 复刻 https://270666.xyz 「网络速度自查」工具的全部功能，打包为独立安卓 APK。
-> 打包逻辑沿用 `E:\AI_Agent\stock_market_watch\build` 的 Capacitor 方案。
+> 打包逻辑：Capacitor 7 壳 + GitHub Actions 出 APK，配置全部在本仓库内（`capacitor.config.json`、`package.json`、`android/`）。
 >
 > **2026-10-06 更名**：应用显示名由「网络速度」改为「**流量消耗器**」。包名 `com.ouyang.speedcheck` 保持不变（改包名会被系统视为全新应用，无法覆盖升级已装的旧包）；本地文件夹名与远端仓库名同样不动。
 
@@ -59,11 +59,11 @@
 - PWA/添加到桌面 —— App 端由原生壳天然覆盖，不复刻
 - 原站推广内容（移动签到/抽奖/活动链接、51la 统计）**不复刻**
 
-## 2. 技术路线（沿用 stock_market_watch 打包逻辑）
+## 2. 技术路线
 
 | 项 | 方案 |
 |---|---|
-| 壳 | Capacitor 7 WebView（同 `stock_market_watch/build`：`@capacitor/android ^7`、`@capacitor/cli`、`@capacitor/assets`） |
+| 壳 | Capacitor 7 WebView（`@capacitor/android ^7`、`@capacitor/cli`、`@capacitor/assets`） |
 | Web 层 | 纯 HTML/CSS/JS 单页（无框架依赖），暗色主题 1:1 复刻原站布局 |
 | 网络 | `CapacitorHttp: enabled`（fetch 走原生 OkHttp）→ **无 CORS 限制**，任意节点可测、支持 http |
 | 打包 | `npx cap sync android` + `./gradlew assembleDebug`；本地无 Android SDK 也可，由 GitHub Actions 云端出包（沿用 `android.yml`，改产物名） |
@@ -81,7 +81,7 @@
 ## 3. 项目结构
 
 ```
-E:\AI_Agent\android_network\
+android_network/
 ├── www\                      # Web 应用（Capacitor webDir）
 │   ├── index.html            # 单页：设置卡 + 指标卡 + 播放钮 + IP 卡 + 弹窗
 │   ├── css\theme.css         # 暗色主题（亮/暗自适应）
@@ -92,7 +92,7 @@ E:\AI_Agent\android_network\
 │       ├── store.js          # localStorage 适配层
 │       └── ui.js             # 交互绑定、弹窗、海报分享（html2canvas + qrcode）
 ├── capacitor.config.json     # appId/appName/webDir/CapacitorHttp
-├── package.json              # 同 stock_market_watch/build 依赖
+├── package.json              # Capacitor 依赖清单
 ├── android\                  # npx cap add android 生成后入库
 └── .github\workflows\android.yml   # CI 出 APK（改自参考项目，产物名 traffic-consumer-apk）
 ```

@@ -81,7 +81,7 @@
 ## 3. 项目结构
 
 ```
-E:\AI_Agent\network_speed_app\
+E:\AI_Agent\android_network\
 ├── www\                      # Web 应用（Capacitor webDir）
 │   ├── index.html            # 单页：设置卡 + 指标卡 + 播放钮 + IP 卡 + 弹窗
 │   ├── css\theme.css         # 暗色主题（亮/暗自适应）

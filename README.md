@@ -16,9 +16,9 @@
 
 ## 安装 / 出包
 
-- 手机直接下载最新版 APK：https://github.com/change-ouyang/network-speed-app/releases/latest/download/app-debug.apk（debug 侧载包，无需解压）
+- 手机直接下载最新版 APK：https://github.com/change-ouyang/android_network/releases/latest/download/app-debug.apk（debug 侧载包，无需解压）
 - 本地构建：`npm install && npx cap sync android`，然后 `cd android && ./gradlew assembleDebug`（需 Android SDK）
-- 云端：push 到 GitHub main 分支，Actions 测试和构建通过后，自动将 `app-debug.apk` 发布到 [GitHub Releases](https://github.com/change-ouyang/network-speed-app/releases)
+- 云端：push 到 GitHub main 分支，Actions 测试和构建通过后，自动将 `app-debug.apk` 发布到 [GitHub Releases](https://github.com/change-ouyang/android_network/releases)
 - 版本号：CI 每次构建用 `github.run_number` 自动递增 `versionCode` 与 `versionName`（形如 `1.0.<n>`），`android/app/build.gradle` 里的值只是本地兜底
 - 换图标：替换 `assets/icon.png` 后执行 `npm run assets` 重新生成
 
